@@ -1,0 +1,438 @@
+:root{
+  --paper:#f3f0e8;--card:#fbfaf6;--ink:#1c1c21;--ink2:#4a4a52;--muted:#7a7a82;--line:#d9d4c7;
+  --gold:#c9971f;--silver:#8f96a3;
+  --c-fire:#d9452b;--c-water:#2f7fd6;--c-wind:#2f9e55;--c-elec:#8a4fd6;--c-iron:#d9821a;
+  --must:#c0392b;--should:#c99a1f;--skip:#9a9aa2;
+  --head:"Bahnschrift","DIN Alternate","Arial Narrow","Segoe UI",sans-serif;
+  --body:"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;padding-bottom:64px}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 28px 0}
+a{color:inherit}
+.cite{font-size:11px;vertical-align:super;text-decoration:none;color:var(--ink2);border-bottom:1px dotted var(--muted);margin-left:2px}
+/* top bar */
+.topbar{display:flex;justify-content:space-between;align-items:center;font-family:var(--head);letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--ink2);border-bottom:2px solid var(--ink);padding-bottom:8px}
+.topbar b{color:var(--ink);font-weight:600}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end;padding:34px 0 22px}
+.hero h1{font-family:var(--head);font-weight:600;font-size:clamp(40px,6vw,72px);line-height:.95;margin:0;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 span{display:block;font-size:.42em;letter-spacing:.2em;color:var(--ink2);margin-bottom:10px}
+.hero p{margin:0;color:var(--ink2)}
+.hero p strong{color:var(--ink);font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.metric{padding:14px 16px;border-right:1px solid var(--line)}
+.metric:last-child{border-right:0}
+.metric .v{font-family:var(--head);font-size:40px;line-height:1;font-weight:600}
+.metric .l{font-family:var(--head);text-transform:uppercase;letter-spacing:.1em;font-size:12px;margin-top:6px}
+.metric .n{font-size:12px;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0;border-bottom:1px solid var(--line)}
+section.sec{scroll-margin-top:96px}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:30;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);font-family:var(--head);font-size:18px;text-decoration:none;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);opacity:0;pointer-events:none;transition:opacity .2s}
+.to-top.on{opacity:.9;pointer-events:auto}
+.to-top:hover{opacity:1}
+.tw-h{display:flex;align-items:center;gap:12px;margin:18px 0 6px}
+.tw-lg{display:flex;align-items:center;justify-content:center;width:96px;height:44px;flex-shrink:0;background:var(--ink);padding:6px 10px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.tw-lg img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:screen}
+.bt{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.bt img{width:30px;height:auto;flex-shrink:0}
+/* icon vũ khí (weapon/*.webp, trắng nền trong suốt) dùng làm khuôn, tô theo màu chữ nên rõ ở cả nền sáng lẫn tối */
+.wp{display:inline-block;width:2.4em;height:1.15em;vertical-align:-.25em;background:currentColor;-webkit-mask:var(--w) center/contain no-repeat;mask:var(--w) center/contain no-repeat}
+.toc a{font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:6px 12px;border:1px solid var(--ink);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.toc a:hover{background:var(--ink);color:var(--paper)}
+/* sections */
+section.sec{padding:40px 0 8px;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:20px}
+.sec-no{font-family:var(--head);font-size:56px;line-height:.8;font-weight:600;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.sec-head h2{font-family:var(--head);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:26px;margin:0}
+.sec-head p{margin:0;color:var(--muted);font-size:13px}
+.item{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px dashed var(--line)}
+.item:first-of-type{border-top:0}
+.item h3{font-family:var(--head);font-weight:600;font-size:17px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.tag{display:inline-block;font-family:var(--head);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border:1px solid var(--ink2);color:var(--ink2)}
+.item p{margin:0 0 10px}
+.item ul{margin:0;padding-left:18px}
+.item li{margin-bottom:4px}
+.note{font-size:13px;color:var(--ink2)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}
+th{font-family:var(--head);text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:600;text-align:left;color:var(--ink2);border-bottom:1.5px solid var(--ink);padding:6px 8px}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.b2 td{background:rgba(143,150,163,.12)}
+.mk{display:inline-block;width:16px;font-size:12px}
+.b1 .mk::before{content:"★";color:var(--gold)}
+.b2 .mk::before{content:"◆";color:var(--silver)}
+.b3 .mk::before{content:"○";color:var(--ink2)}
+/* trụ cột nổi hơn các nhóm khác: nền vàng đậm, vạch vàng bên trái, tên đậm, ★ to, nhãn TRỤ CỘT */
+tr.b1 td{background:rgba(201,151,31,.24)}
+tr.b1 td:first-child{box-shadow:inset 4px 0 var(--gold)}
+tr.b1 .nmc{font-weight:700}
+.b1 .mk{font-size:15px}
+.pil{display:inline-block;font-family:var(--head);font-size:10px;font-weight:600;letter-spacing:.06em;padding:0 5px;margin-left:6px;background:var(--gold);color:var(--ink);vertical-align:1px;white-space:nowrap;font-style:normal}
+/* vai trò theo chế độ chơi (nikke.gg ≥ SS ở chế độ đó) */
+.ro{display:inline-block;font-family:var(--head);font-size:9.5px;font-weight:600;letter-spacing:.05em;padding:0 4px;margin-left:4px;color:#fff;vertical-align:1px;white-space:nowrap;font-style:normal}
+.ro.rs{background:#2b6cb0}.ro.rb{background:#9b2c2c}.ro.rp{background:#6b46c1}
+/* chips */
+.code{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:1px 8px 1px 6px;border:1px solid var(--cc);background:color-mix(in srgb,var(--cc) 13%,transparent);white-space:nowrap}
+.code::before{content:"";width:16px;height:16px;flex-shrink:0;background:var(--ci) center/contain no-repeat}
+.fire{--cc:var(--c-fire);--ci:url(code/Codered.png)}.water{--cc:var(--c-water);--ci:url(code/Codeblue.png)}.wind{--cc:var(--c-wind);--ci:url(code/Codegreen.png)}.elec{--cc:var(--c-elec);--ci:url(code/Codepurple.png)}.iron{--cc:var(--c-iron);--ci:url(code/Codeorange.png)}
+.pri{display:inline-block;font-size:12px;padding:1px 8px;white-space:nowrap;border-left:4px solid var(--pc);background:color-mix(in srgb,var(--pc) 12%,transparent)}
+.must{--pc:var(--must)}.should{--pc:var(--should)}.skip{--pc:var(--skip);color:var(--ink2)}.na{--pc:var(--ink2)}
+.tr{font-size:12px;color:var(--ink2);white-space:nowrap}
+/* build tiers */
+.tiers{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.tier{border:1.5px solid var(--ink);background:var(--card);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.tier-h{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--ink);color:var(--paper);font-family:var(--head);text-transform:uppercase;letter-spacing:.08em}
+.tier-h small{font-family:var(--body);text-transform:none;letter-spacing:0;opacity:.8}
+.tier-b{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;padding:14px}
+/* mini nikke card */
+.nk{position:relative;background:#fff;border:1px solid var(--line);border-left:5px solid var(--cc);padding:8px 10px 8px 12px;min-width:0}
+.nk .nm{font-family:var(--head);font-weight:600;font-size:15px;line-height:1.15;display:block}
+.nk .meta{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11px;color:var(--ink2)}
+.nk .bu{font-family:var(--head);font-size:11px;padding:0 5px;background:var(--ink);color:var(--paper)}
+.nk svg{width:14px;height:14px;fill:var(--ink2)}
+.nk .why{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.nk .x{position:absolute;top:6px;right:8px;font-size:11px;color:var(--cc);font-family:var(--head)}
+.nk .sk{display:block;margin-top:6px;padding-top:5px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink2);line-height:1.4}
+.nk .sk b{font-family:var(--head);font-weight:600;color:var(--ink)}
+.nk .cb{display:block;margin-top:4px;font-size:11px;color:var(--ink2);line-height:1.35}
+.nk .cb b{font-family:var(--head);font-weight:600;color:var(--ink)}
+/* thẻ mục 01 có ảnh NIKKE: ảnh nằm góc phải, hiện nét, mặt luôn nằm cạnh khối tên chứ không bị chữ đè */
+.nk.hasbg{overflow:hidden;container-type:inline-size}
+.nk.hasbg .bg{position:absolute;top:0;right:0;width:44%;height:88cqw;background:var(--img) center top/100% auto no-repeat;opacity:.62;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,#000 50%,transparent 92%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 38%),linear-gradient(180deg,#000 50%,transparent 92%);mask-composite:intersect}
+.nk.hasbg>*:not(.bg):not(.x){position:relative;z-index:1}
+.nk.hasbg .x{z-index:2;background:rgba(255,255,255,.85);padding:0 4px}
+.nk.hasbg .top{padding-right:40%;min-height:40cqw}
+/* ảnh thẻ dọc nhỏ (nikke/*.png, rộng 256 cao ~490): đứng trước tên ở đội Solo Raid, giữ đủ cả hình, không cắt; thiếu file thì tự ẩn */
+.pt{display:inline-block;height:44px;width:auto;vertical-align:middle;margin:-2px 0;border-radius:3px;background:#1c1c21}
+/* popup thông tin NIKKE: bấm vào thẻ NIKKE, tên trong bảng mục 07, NIKKE META hoặc đội Solo Raid để mở; bấm nền, nút ✕ hoặc phím Esc để đóng */
+.hasg{cursor:pointer}
+.nk.hasg:hover{box-shadow:0 0 0 1px var(--ink2)}
+/* tên NIKKE nằm trong đoạn văn: gạch chấm bên dưới để biết bấm được, không đổi màu chữ nên không rối mắt */
+.stu{border-bottom:1px dotted var(--muted)}
+.stu:hover{border-bottom-style:solid;border-bottom-color:var(--ink)}
+#gm{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,10,14,.55)}
+#gm[hidden]{display:none}
+html.gm-on{overflow:hidden}
+.gbox{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;width:100%;max-width:640px;max-height:88vh;overflow:auto;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);padding:16px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+#gpor{display:block;width:150px;height:auto;align-self:start;position:sticky;top:0;background:#1c1c21}
+#gpor[hidden]{display:none}
+.gbox:has(#gpor[hidden]){grid-template-columns:minmax(0,1fr)}
+#gmx{position:absolute;top:10px;right:24px;z-index:1;width:32px;height:32px;padding:0;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:16px;line-height:1;cursor:pointer}
+#gmx:hover{background:var(--ink);color:var(--paper)}
+#gmt{font-family:var(--head);font-weight:600;font-size:22px;line-height:1.1;margin:0 48px 10px 0;text-transform:uppercase;letter-spacing:.03em}
+#gmb .gr{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:13px}
+#gmb .gr>b{font-family:var(--head);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding-top:2px}
+#gmb .gch{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#gmb .ro{margin-left:0}
+#gmb ul{margin:0;padding-left:16px}
+#gmb li{margin-bottom:4px}
+.gnd{color:var(--muted);font-style:italic}
+/* dòng Kỹ năng trong popup: mỗi kỹ năng 1 dòng, nhãn S1 / S2 / Burst đứng trước */
+#gmb ul.gsk{list-style:none;padding:0;margin:0 0 4px}
+#gmb .gsk li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;margin-bottom:5px;line-height:1.4}
+#gmb .gsk li>b{font-family:var(--head);font-size:10px;font-weight:600;letter-spacing:.04em;text-align:center;align-self:start;padding:1px 0;margin-top:1px;background:var(--ink);color:var(--paper)}
+#gmb .gsk li:last-child>b{background:var(--gold);color:#1c1c21}
+@media (max-width:760px){
+  #gm{padding:10px}
+  .gbox{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px;max-height:90vh}
+  #gpor{width:96px}
+  #gmt{font-size:18px}
+  #gmb .gr{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+/* bảng mục 07: mọi dòng NIKKE cao bằng nhau (máy tính 84px, điện thoại 168px) để khoảng cách giữa các số # đều và ảnh nền ở dòng nào cũng phóng như nhau.
+   Cột Cube, Overload dài quá thì rút còn 3 dòng (điện thoại 2 dòng), có "…"; bấm vào dòng để mở đầy đủ, bấm lần nữa để thu lại */
+#roster tbody tr:not(.grp){cursor:pointer}
+#roster tbody tr:not(.grp) td{height:84px}
+#roster .cl3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+#roster tbody tr.open td{height:auto}
+#roster tr.open .cl3{display:block;-webkit-line-clamp:unset;line-clamp:none}
+/* ảnh NIKKE làm nền ô tên, cao 140px (gấp 2,5 lần ảnh nhỏ 56px trước đây), nằm trong dải riêng 84px sát phải, lấy phần đầu và thân trên; thiếu file thì dải trống như cũ.
+   Tên và nhãn (TRỤ CỘT, STORY/BOSS/PVP, MỚI…) chỉ nằm phần bên trái dải ảnh: tên dòng trên, nhãn xếp thành hàng ngay dưới tên, không đè lên hình */
+#roster td.nmc{position:relative;z-index:0;overflow:hidden;padding-right:88px}
+#roster .rbg{position:absolute;z-index:-1;top:0;right:0;bottom:0;width:84px;background:var(--img) center top -10px/auto 140px no-repeat;opacity:.75;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+[data-theme=dark] #roster .rbg{opacity:.6}
+#roster .tgs{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+#roster .tgs>i{margin-left:0}
+/* điện thoại: mỗi NIKKE là 1 thẻ cao 168px; ảnh nằm trong dải 100px góc phải, cao 200px (ảnh/thẻ cùng tỉ lệ như trên máy tính), mờ dần về đáy.
+   Tên, nhãn và dòng Class · Code · Burst · Vũ khí chừa chỗ cho dải ảnh; Collection, Cube, Overload ở dưới dùng hết bề ngang thẻ */
+@media (max-width:760px){
+  #roster table.cards tr:not(.grp){position:relative;z-index:0;overflow:hidden;height:168px;align-content:flex-start;padding-right:104px}
+  #roster table.cards tr.open{height:auto}
+  #roster table.cards tbody tr:not(.grp) td{height:auto}
+  #roster table.cards td.nmc{position:static;overflow:visible;padding-right:0}
+  #roster table.cards tr td:nth-child(n+8){flex-basis:calc(100% + 104px);margin-right:-104px}
+  #roster table.cards .rbg{width:100px;background-size:auto 200px;background-position:center top -8px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%),linear-gradient(180deg,#000 45%,transparent 80%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 20%),linear-gradient(180deg,#000 45%,transparent 80%);mask-composite:intersect}
+  #roster table.cards .cl3{-webkit-line-clamp:2;line-clamp:2}
+}
+td.cbc{font-size:12px;color:var(--ink2);min-width:150px}
+td.grc{font-size:12px;color:var(--ink2);min-width:210px}
+.st{display:inline-block;font-family:var(--head);font-size:10px;letter-spacing:.06em;padding:0 5px;margin-left:6px;border:1px solid var(--ink2);color:var(--ink2);vertical-align:1px;white-space:nowrap;font-style:normal}
+.st.in{border-color:var(--c-wind);color:var(--c-wind)}
+.st.out{border-color:var(--must);color:var(--must)}
+.st.core{border-color:var(--gold);color:var(--gold)}
+tr.out td{color:var(--muted)}
+.tb{display:inline-block;min-width:30px;text-align:center;font-family:var(--head);font-weight:600;font-size:11px;letter-spacing:.04em;padding:1px 5px;color:#fff;background:var(--tc)}
+.t-sss{--tc:#c0392b}.t-ss{--tc:#d9821a}.t-s{--tc:#c9971f}.t-a{--tc:#2f9e55}.t-b{--tc:#2f7fd6}.t-c{--tc:#8a4fd6}.t-d{--tc:#6b6b74}.t-e{--tc:#9a9aa2}.t-f{--tc:#b9b9c0}
+tr.grp td{background:var(--ink);color:var(--paper);font-family:var(--head);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px}
+tr.grp .tb{margin-right:6px;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+#roster{counter-reset:r}
+#roster tbody tr:not(.grp){counter-increment:r}
+#roster tbody tr:not(.grp) td:first-child{font-size:0}
+#roster tbody tr:not(.grp) td:first-child::before{content:counter(r);font-size:14px}
+/* mục 07 trên máy tính: bảng dùng hết bề ngang mục (tiêu đề nằm trên bảng), mỗi cột có độ rộng cố định nên Cube và Overload luôn đủ chỗ;
+   các cột ngắn sát nhau hơn, ngăn bằng đường kẻ dọc. Màn hẹp hơn 900px thì cuộn ngang trong khung bảng */
+@media (min-width:761px){
+  #roster .item{grid-template-columns:minmax(0,1fr);gap:6px}
+  #roster .item>div:first-child{display:flex;align-items:center;gap:10px}
+  #roster .item>div:first-child h3{margin:0}
+  #roster table{table-layout:fixed;min-width:900px;font-size:13px}
+  #roster th,#roster td{padding:5px 6px;border-left:1px solid var(--line);overflow-wrap:anywhere}
+  #roster th:first-child,#roster td:first-child,#roster tr.grp td{border-left:0}
+  #roster th{border-left-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+  #roster th:nth-child(1){width:3%}
+  #roster th:nth-child(2){width:7%}
+  #roster th:nth-child(3){width:23%}
+  #roster th:nth-child(4){width:9.5%}
+  #roster th:nth-child(5){width:9%}
+  #roster th:nth-child(6){width:5%}
+  #roster th:nth-child(7){width:5.5%}
+  #roster th:nth-child(8){width:11%}
+  #roster th:nth-child(9){width:12.5%}
+  #roster th:nth-child(10){width:14.5%}
+  #roster td:nth-child(n+4):nth-child(-n+7){white-space:nowrap;overflow-wrap:normal}
+  #roster td:nth-child(5),#roster td:nth-child(6),#roster td:nth-child(7),#roster th:nth-child(5),#roster th:nth-child(6),#roster th:nth-child(7){text-align:center}
+  #roster td.cbc,#roster td.grc{min-width:0}
+  #roster .code{padding:1px 6px 1px 4px}
+}
+.cmd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.cmd button{font-family:var(--head);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;padding:10px 18px;cursor:pointer}
+.cmd button:hover{background:#3a3a42}
+.cmd span{font-size:12px;color:var(--ink2)}
+.week td,.week th{text-align:center}
+.week td:first-child,.week th:first-child{text-align:left}
+.week .on{font-family:var(--head);font-weight:600}
+.week .on::before{content:"●";margin-right:4px}
+.week tr.today td{background:rgba(201,151,31,.18)}
+.week tr.today td:first-child::after{content:" · HÔM NAY";font-family:var(--head);font-size:10px;letter-spacing:.06em;color:var(--gold)}
+/* trang đầu: Tribe Tower hôm nay + NIKKE META */
+.today-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 0;padding:10px 14px;background:var(--ink);color:var(--paper);text-decoration:none;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.today-box .lb{font-family:var(--head);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.today-box .dy{font-family:var(--head);font-size:18px;font-weight:600;letter-spacing:.04em}
+.today-box .tw{display:flex;gap:6px;flex-wrap:wrap}
+.today-box .tw span{font-family:var(--head);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;background:var(--gold);color:var(--ink)}
+.today-box .go{margin-left:auto;font-size:12px;opacity:.8}
+.today-box:hover .go{opacity:1;text-decoration:underline}
+.front{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin:14px 0 0;align-items:stretch}
+.front .today-box{margin:0;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px}
+.front .today-box .dy{font-size:24px}
+.front .today-box .go{margin:auto 0 0}
+.today-box .mf-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;width:100%;margin:auto 0;flex:1 1 auto}
+.today-box .tw .mf{flex:1 1 0;min-width:0;max-width:none;display:flex;align-items:center;justify-content:center;padding:8px 4px;border:0;background:transparent;color:inherit}
+.today-box .mf img{display:block;width:auto;max-width:100%;height:168px;object-fit:contain;mix-blend-mode:screen}
+.today-box .mf-sm .mf img{height:114px}
+.today-box .mf-sm{display:grid;grid-template-columns:1fr 1fr;gap:6px;place-items:center}
+.today-box .tw.mf-sm .mf{max-width:none;padding:4px}
+.meta-box{border:1.5px solid var(--ink);background:var(--card);display:flex;flex-direction:column;min-width:0}
+.mb-h{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;background:var(--ink);color:var(--paper)}
+.mb-h .lb{font-family:var(--head);font-size:13px;font-weight:600;letter-spacing:.12em;margin-right:auto;display:flex;flex-direction:column;line-height:1.2}
+.mb-h .mb-t{font-size:10px;font-weight:400;letter-spacing:.04em;opacity:.7;text-transform:none}
+.mb-tab{font-family:var(--head);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--paper);border:1px solid rgba(255,255,255,.35);padding:4px 10px;cursor:pointer}
+.mb-tab[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.mb-re{width:28px;height:26px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,.35);color:var(--paper);cursor:pointer;padding:0;margin-left:4px}
+.mb-re svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mb-re:hover{background:var(--paper);color:var(--ink)}
+.mb-re.ok{background:var(--c-wind);border-color:var(--c-wind);color:#fff}
+.mb-p{max-height:250px;overflow:auto;padding:2px 12px 8px}
+.mb-p[hidden]{display:none}
+.mb-p table{font-size:13px;margin:0 0 6px}
+.mb-p th{position:sticky;top:0;background:var(--card);padding:5px 6px}
+.mb-p td{padding:4px 6px}
+.mb-p .code{font-size:10px;padding:0 5px 0 3px}
+.mb-p .code::before{width:13px;height:13px}
+.mb-p .ok{color:var(--c-wind);font-weight:600;white-space:nowrap}
+.mb-p .no{color:var(--must);font-weight:600;white-space:nowrap}
+.mb-p .dn{color:var(--muted);font-size:12px}
+.mb-p .up{color:var(--c-wind);font-size:12px;font-weight:600}
+.mb-p tr.miss td{background:rgba(192,57,43,.06)}
+.mb-note{font-size:12px;color:var(--ink2);margin:8px 0 4px}
+.mb-f{font-size:11px;color:var(--muted);padding:6px 12px;border-top:1px solid var(--line);line-height:1.45}
+/* trang đầu: khung Solo Raid mùa hiện tại, nằm dưới Tribe Tower + NIKKE META. Ảnh boss ở giữa, khắc chế bên trái, đội gợi ý bên phải (đổi theo acc) */
+.sr-box{border:1.5px solid var(--ink);background:var(--card);margin:14px 0 0;display:flex;flex-direction:column;min-width:0}
+.sr-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px 6px 12px;background:var(--ink);color:var(--paper)}
+.sr-h .lb{font-family:var(--head);font-size:13px;font-weight:600;letter-spacing:.12em;display:flex;flex-direction:column;line-height:1.2;margin-right:auto}
+.sr-h .lb small{font-size:10px;font-weight:400;letter-spacing:.04em;opacity:.7}
+.sr-cd{font-family:var(--head);font-size:13px;font-weight:600;letter-spacing:.04em;padding:3px 10px;background:var(--gold);color:#1c1c21;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sr-cd.end{background:var(--must);color:#fff}
+.sr-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px) minmax(0,1fr);gap:16px;padding:12px 14px;align-items:center}
+.sr-b h4{font-family:var(--head);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px;color:var(--ink2)}
+.sr-chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.sr-b ul{margin:0;padding-left:16px;font-size:13px}
+.sr-b li{margin-bottom:4px}
+.sr-img{display:flex;align-items:center;justify-content:center}
+.sr-img img{display:block;width:100%;max-width:500px;height:auto}
+.sr-team{list-style:none;padding:0;margin:0 0 6px}
+.sr-team li{display:flex;align-items:center;gap:8px;padding:4px 0;margin:0;border-bottom:1px dashed var(--line);font-size:13px}
+.sr-team .bu{font-family:var(--head);font-size:11px;padding:0 5px;min-width:26px;text-align:center;background:var(--ink);color:var(--paper)}
+.sr-team .nm{flex:1;font-weight:600;min-width:0}
+.sr-team .code{font-size:10px;padding:0 5px 0 3px}
+.sr-team .code::before{width:13px;height:13px}
+.sr-f{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.sr-go{margin-left:auto;font-family:var(--head);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:7px 14px;background:var(--ink);color:var(--paper);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.sr-go:hover{background:#3a3a42}
+@media (max-width:760px){
+  .sr-b{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px}
+  .sr-img{order:-1}
+  .sr-img img{max-width:380px}
+  .sr-go{margin-left:0;width:100%;text-align:center}
+}
+.log{border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+.log summary{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;list-style:none;font-family:var(--head);text-transform:uppercase;letter-spacing:.06em}
+.log summary::-webkit-details-marker{display:none}
+.log summary::before{content:"▸";font-size:12px;transition:transform .15s}
+.log[open] summary::before{transform:rotate(90deg)}
+.log summary .d{font-size:15px;font-weight:600}
+.log summary .c{margin-left:auto;font-size:11px;padding:2px 8px;background:var(--ink);color:var(--paper)}
+.log.todo summary .c{background:var(--gold);color:var(--ink)}
+.log ul,.log ol{margin:0;padding:4px 18px 14px 36px;font-size:14px}
+.log li{margin-bottom:6px}
+.log li b{font-family:var(--head);font-size:12px;margin-right:6px;color:var(--ink2)}
+.team{display:grid;grid-template-columns:52px repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}
+.team .lab{font-family:var(--head);font-size:13px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);clip-path:polygon(0 0,100% 0,100% 100%,8px 100%,0 calc(100% - 8px))}
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:6px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+/* bars */
+.bars{display:grid;gap:8px}
+.bar-row{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:13px}
+.bar-track{height:20px;background:rgba(0,0,0,.05);display:flex}
+.seg{height:100%;background:var(--cc);margin-right:2px}
+.seg.lo{background:repeating-linear-gradient(45deg,var(--cc) 0 3px,color-mix(in srgb,var(--cc) 30%,#fff) 3px 7px)}
+.bar-row .num{font-family:var(--head);font-size:15px;text-align:right}
+.ink{--cc:#3a3a42}
+.sw{display:inline-block;width:14px;height:10px;background:#3a3a42}
+.sw.lo{background:repeating-linear-gradient(45deg,#3a3a42 0 3px,#cfcfd4 3px 7px)}
+/* diagram */
+.diagram{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+.diagram svg{width:100%;height:auto;display:block}
+.ci{width:15px;height:15px;fill:var(--ink);vertical-align:-3px;margin-right:5px;flex-shrink:0}
+td.cl{white-space:nowrap}
+.shot{position:relative;width:100%;max-width:240px;margin:0 auto}
+.shot img{display:block;width:100%;height:auto}
+.shot i{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--ink);color:var(--paper);box-shadow:0 0 0 2px #fff;font-family:var(--head);font-style:normal;font-size:11px;font-weight:600}
+.callouts{counter-reset:c;list-style:none;padding:0;margin:0}
+.callouts li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.callouts li::before{counter-increment:c;content:counter(c);font-family:var(--head);font-size:12px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);border-radius:50%}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ic{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);padding:8px 10px;font-size:13px}
+.ic svg{width:34px;height:34px;flex-shrink:0}
+/* bosses */
+.boss-card{display:flex;align-items:center;gap:12px;margin-top:12px}
+.boss-img{display:block;width:120px;height:auto;flex-shrink:0}
+.boss-img.kr{width:136px;margin:-8px}
+.boss-chips{display:flex;flex-direction:column;gap:5px}
+.wheel{max-width:440px;margin:12px auto 4px}
+.wheel svg{width:100%;height:auto;display:block}
+.cap{font-size:12px;color:var(--muted);text-align:center}
+/* bảng rộng cuộn ngang trong khung riêng, không kéo giãn cả trang */
+html,body{overflow-x:clip;max-width:100%}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:4px 0 8px}
+.tscroll>table{margin:0}
+.item>div,.tier,.meta-box,.front>*{min-width:0}
+.swipe{display:none;font-size:11px;color:var(--muted);margin:0 0 4px}
+@media (max-width:760px){
+  .wrap{padding:16px 14px 0}
+  .hero{padding:22px 0 16px;gap:14px}
+  .hero h1{font-size:44px}
+  .topbar{font-size:10px;gap:8px;flex-wrap:wrap}
+  .toc{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc a{flex-shrink:0}
+  .sec-no{font-size:40px}
+  .sec-head h2{font-size:20px}
+  .metric{padding:10px 12px}
+  .metric .v{font-size:30px}
+  .tscroll>table:not(.cards):not(.week){min-width:560px}
+  /* mục 06 và NIKKE META: mỗi NIKKE thành 1 thẻ 2–3 dòng, không cần vuốt ngang
+     dòng 1: # · Tier · Tên  |  dòng 2: Class · Code · Burst · Vũ khí  |  dòng 3: các cột còn lại */
+  table.cards,table.cards tbody{display:block;width:100%}
+  table.cards thead{display:none}
+  table.cards tr:not(.grp){display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:9px 2px;border-bottom:1px solid var(--line)}
+  table.cards tr.grp,table.cards tr.grp td{display:block}
+  table.cards td{display:block;padding:0;border:0}
+  table.cards td:nth-child(1){min-width:18px;color:var(--muted)}
+  table.cards td:nth-child(3){flex:1 0 calc(100% - 100px);font-weight:600;font-size:14px}
+  table.cards td:nth-child(7){flex:1 0 auto}
+  table.cards td:nth-child(n+6)::before{content:attr(data-l) " ";font-family:var(--head);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  table.cards td:nth-child(n+8){font-size:13px}
+  #roster table.cards td:nth-child(8),#roster table.cards td:nth-child(9),#roster table.cards td:nth-child(10){flex-basis:100%}
+  #roster table.cards tr.b1{background:rgba(201,151,31,.24);box-shadow:inset 4px 0 var(--gold);padding-left:8px}
+  #roster table.cards tr.b1 td{background:transparent;box-shadow:none}
+  .mb-p table.cards td:nth-child(n+8){margin-right:6px}
+  td,th{padding:5px 6px}
+  .swipe{display:block}
+  .front .today-box .mf img{height:110px}
+  .front .today-box .mf-sm .mf img{height:72px}
+  .mb-h .lb{width:100%;margin-bottom:4px}
+  .mb-p{max-height:340px;padding:2px 8px 8px}
+  .tier-b{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+  .nk{padding:6px 8px 6px 10px}
+  .nk .nm{font-size:13px}
+  .bar-row{grid-template-columns:92px minmax(0,1fr) 30px;gap:6px}
+  .boss-img{width:96px}.boss-img.kr{width:110px}
+  .wheel{max-width:100%}
+  .tw-lg{width:80px;height:38px}
+  .to-top{right:12px;bottom:12px}
+}
+@media (max-width:760px){
+  .hero,.diagram,.front{grid-template-columns:minmax(0,1fr)}
+  .mb-h{flex-wrap:wrap}
+  .item{grid-template-columns:minmax(0,1fr);gap:8px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team .lab{grid-column:1/-1;padding:4px}
+  table{font-size:12px}
+}
+/* chuyển Acc chính / Acc clone: phần riêng của từng acc gắn class acc-m / acc-c, phần chung không gắn */
+html[data-acc=c] .acc-m,html:not([data-acc=c]) .acc-c{display:none!important}
+/* nút chuyển acc nằm góc trên bên phải, cạnh ngày cập nhật */
+.topbar .tb-r{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.accsw{display:flex;flex-shrink:0}
+.accsw button{font-family:var(--head);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+@media (max-width:760px){.topbar .tb-r{gap:6px}.accsw button{font-size:11px;padding:5px 9px}}
+.ai-off{margin:0 0 14px;padding:10px 14px;border:1.5px dashed var(--ink2);background:var(--card);font-size:13px;color:var(--ink2)}
+.ai-off strong{color:var(--ink)}
+/* bảng "NIKKE của acc clone ở PvP": mỗi NIKKE 1 dòng, cột cố định, mọi dòng cùng khoảng đệm; chip Code cùng độ rộng để tên thẳng hàng */
+table.pvpt{table-layout:fixed;width:100%}
+.pvpt th:nth-child(1){width:27%}.pvpt th:nth-child(2){width:9%}.pvpt th:nth-child(4){width:19%}
+.pvpt td{padding:10px 10px;vertical-align:middle;line-height:1.45}
+.pvpt td:first-child .code{display:inline-block;min-width:64px;text-align:center;margin:0 6px 2px 0}
+.pvpt td:nth-child(2){text-align:center}
+@media (max-width:760px){table.pvpt{min-width:640px}}
+.accsw button+button{border-left:0}
+.accsw button[aria-selected=true]{background:var(--gold);color:#1c1c21}
+.accsw button small{font-family:var(--body);font-weight:400;letter-spacing:0;text-transform:none;opacity:.75;margin-left:4px}
+/* nút chuyển sáng/tối, nằm trên nút lên đầu trang */
+.thm{position:fixed;right:20px;bottom:70px;z-index:30;width:42px;height:42px;display:flex;align-items:center;justify-content:center;padding:0;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);font-size:18px;line-height:1;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+@media (max-width:760px){.thm{right:12px;bottom:62px}}
+/* chế độ tối: đổi bảng màu; các thanh tiêu đề vốn nền đen thì đổi sang xám đậm, nhãn nền vàng giữ chữ đen */
+html[data-theme=dark]{--paper:#141418;--card:#1c1c22;--ink:#ecebe6;--ink2:#bdbcb5;--muted:#8c8c94;--line:#363640;color-scheme:dark}
+[data-theme=dark] :is(.to-top,.tw-lg,.tier-h,tr.grp td,.cmd button,.today-box,.mb-h,.log summary .c,.team .lab,.shot i,.callouts li::before,.nk .bu){background:#2c2c35;color:#ecebe6}
+[data-theme=dark] .cmd button:hover{background:#3a3a45}
+[data-theme=dark] :is(.pil,.today-box .tw span,.mb-tab[aria-selected=true],.log.todo summary .c){color:#1c1c21}
+[data-theme=dark] .nk{background:#22222a}
+[data-theme=dark] :is(.sr-h,.sr-go,.sr-team .bu){background:#2c2c35;color:#ecebe6}
+[data-theme=dark] .nk.hasbg .bg{opacity:.5}
+[data-theme=dark] .nk.hasbg .x{background:rgba(28,28,34,.85)}
+[data-theme=dark] .bar-track{background:rgba(255,255,255,.07)}
+[data-theme=dark] .ink{--cc:#a3a3ad}
+[data-theme=dark] .sw{background:#a3a3ad}
+[data-theme=dark] .sw.lo{background:repeating-linear-gradient(45deg,#a3a3ad 0 3px,#4a4a54 3px 7px)}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding-bottom:0}
+  .toc{display:none}
+  .to-top{display:none}
+  .item,.tier,.team,tr{break-inside:avoid}
+  section.sec{break-before:auto}
+}

@@ -1,0 +1,1 @@
+(function(){var b=document.getElementById('to-top');function f(){b.classList.toggle('on',window.scrollY>600)}window.addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})})})();
